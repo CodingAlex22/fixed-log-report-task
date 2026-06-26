@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log into a small JSON summary report."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["text_or_log_file", "document_or_report", "generated_output_artifact"]
+expert_time_estimate_hours = 0.5
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "The task requires producing a deterministic JSON report from semi-structured access-log data while following exact output paths, field names, counting rules, and tie-breaking behavior."
+solution_explanation = "The solution reads /app/access.log, parses each valid request line, counts total requests, counts distinct client IP addresses, determines the most frequently requested path with lexicographic tie-breaking, and writes the JSON report to /app/report.json."
+verification_explanation = "The verifier independently parses /app/access.log, computes the expected total_requests, unique_ips, and top_path values, loads /app/report.json, and checks that the file exists, is valid JSON, has the exact schema, and contains the correct values. tests/test.sh writes reward.txt and ctrf.json under /logs/verifier/."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
